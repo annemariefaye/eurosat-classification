@@ -1,8 +1,0 @@
-tensorflow>=2.19,<2.22
-tensorflow-datasets==4.9.9
-importlib-resources>=6,<8
-protobuf>=4.25.3,<7
-numpy>=1.26,<2.4
-matplotlib>=3.8,<4
-scikit-learn>=1.4,<2
-jupyterlab>=4,<5
