@@ -1,0 +1,17 @@
+# Local environments and IDE
+.venv/
+.vscode/
+__pycache__/
+.ipynb_checkpoints/
+
+# Dataset
+/.tfds/
+
+# Training results
+/results/*
+!/results/.gitkeep
+
+# Model weights
+*.weights.h5
+*.keras
+*.tfrecord*

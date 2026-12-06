@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+/.tfds/
+/results/*
+!/results/.gitkeep
+*.weights.h5
+*.keras
+*.tfrecord*
