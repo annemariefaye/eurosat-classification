@@ -47,7 +47,7 @@ Notebooks 01 and 02 are the implemented V1. Notebooks 03–05 contain plans for 
 
 ## Run locally with Jupyter
 
-Use Python 3.11 or 3.12. From the extracted `EuroSAT-V1` folder, create and activate a virtual environment.
+Use Python 3.11 or 3.12. From the project directory containing `requirements.txt`, create and activate a virtual environment.
 
 ```text
 python -m venv .venv
@@ -66,16 +66,15 @@ On Windows, keep the project and virtual environment near the root of a drive if
 
 ## Run in Google Colab
 
-1. In Colab, use **File → Upload notebook** to open `01_dataset_analysis.ipynb` from the extracted project. The CPU runtime is sufficient for analysis.
-2. Upload the supplied `EuroSAT-V1.zip` to `/content` using the Colab Files pane. In a temporary cell above the project cells, run the following. Colab already supplies a GPU-enabled TensorFlow build and the core scientific packages.
+1. Open [01 · Dataset analysis](https://colab.research.google.com/github/annemariefaye/eurosat-classification/blob/main/notebooks/01_dataset_analysis.ipynb). The CPU runtime is sufficient for analysis.
+2. Add a temporary code cell at the top and run it once in the current runtime. This makes the shared Python helper and split manifest available to the notebook. Use Colab's preinstalled TensorFlow build.
 
    ```python
-   import shutil
-   shutil.unpack_archive("/content/EuroSAT-V1.zip", "/content")
+   !git clone https://github.com/annemariefaye/eurosat-classification.git /content/EuroSAT-V1
    %pip install tensorflow-datasets==4.9.9 "importlib-resources>=6,<8" "protobuf>=4.25.3,<7"
    ```
 
-3. Run all project cells in notebook 01. Then open `02_baseline_cnn.ipynb` from the extracted project on your computer. Use **Runtime → Change runtime type → T4 GPU** if available, then repeat step 2 in that runtime before running all project cells. The baseline prints TensorFlow's detected device. [Colab GPU availability](https://colab.research.google.com/notebooks/pro.ipynb)
+3. Run all project cells in notebook 01. Then open [02 · Baseline CNN](https://colab.research.google.com/github/annemariefaye/eurosat-classification/blob/main/notebooks/02_baseline_cnn.ipynb). Use **Runtime → Change runtime type → T4 GPU** if available, then repeat step 2 in the new runtime and run all project cells. The baseline prints TensorFlow's detected device. [Colab GPU availability](https://colab.research.google.com/notebooks/pro.ipynb)
 4. Download the run directory before disconnecting. For example, run the following in a final Colab cell.
 
    ```python
@@ -85,8 +84,6 @@ On Windows, keep the project and virtual environment near the root of a drive if
    archive = make_archive("/content/eurosat-baseline-results", "zip", str(run_dir))
    files.download(archive)
    ```
-
-If working from a Git clone, clone the full repository to `/content/EuroSAT-V1` in each Colab runtime instead of uploading the ZIP. Keep the Colab-provided TensorFlow build so its GPU libraries stay aligned with the runtime.
 
 ## Split and leakage controls
 
@@ -102,9 +99,9 @@ The loader uses the standard TFDS builder and the exact archive listed in the TF
 
 Both implemented notebooks ran end to end on CPU with Python 3.12 and TensorFlow 2.21. The baseline stopped after 11 epochs and restored epoch 7, which had the lowest validation loss (0.4185). On the 4,050 held-out tiles, it achieved **84.57% accuracy**, **0.8383 macro F1** and **0.4222 loss**. Reloading the saved weights reproduced the confusion matrix and the selected epoch's validation loss. The Colab GPU workflow is documented and remains untested.
 
-Highway had the lowest recall at 61.87%. The model identified 232 of 375 Highway tiles correctly and assigned 54 to River, its most frequent Highway error. The learning curves show that training loss kept falling after epoch 7 while validation loss stayed above its minimum. [Run metrics](results/baseline_cnn/20261206T012544354277Z/metrics.json) · [Confusion matrix](results/baseline_cnn/20261206T012544354277Z/confusion_matrix.png) · [Learning curves](results/baseline_cnn/20261206T012544354277Z/learning_curves.png)
+Highway had the lowest recall at 61.87%. The model identified 232 of 375 Highway tiles correctly and assigned 54 to River, its most frequent Highway error. The learning curves show that training loss kept falling after epoch 7 while validation loss stayed above its minimum.
 
-- `results/dataset_analysis/` contains the observed counts and plots.
+- Run notebook 01 to write the observed counts and plots to `results/dataset_analysis/`.
 - Each `results/baseline_cnn/<run_id>/` contains epoch history, accuracy and loss curves, a confusion matrix, a classification report, run metadata and restored best weights. `metrics.json` records the seed, split hash, library versions, device and metrics.
 - `.gitignore` keeps generated results, weights and the dataset cache out of version control. The split CSV is intended to be tracked. Saved weights can be loaded after rebuilding the architecture in notebook 02.
 
